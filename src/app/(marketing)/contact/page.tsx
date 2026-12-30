@@ -16,8 +16,8 @@ export default function ContactPage() {
         <div className="mb-10 grid grid-cols-1 gap-6 text-center sm:grid-cols-2">
           <div>
             <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-umber">Email</div>
-            <div className="mt-1 font-display text-xl font-semibold text-terra">
-              atelier@amberglobal.in
+            <div className="mt-1 break-all font-display text-xl font-semibold text-terra">
+              amberglobal.beauty@gmail.com
             </div>
           </div>
           <div>
@@ -27,6 +27,17 @@ export default function ContactPage() {
         </div>
 
         <ContactForm />
+
+        <div className="mt-12 border-t border-terra/20 pt-8 text-center text-base font-medium leading-relaxed text-ink">
+          <p>Amber Global Private Limited</p>
+          <p className="mt-2">Head Office: Shop No. 03, Bhoomi Avenue, Sector 35-I, Kharghar, Navi Mumbai 410210, India</p>
+          <p className="mt-2">Office contact: +91 80974 26006</p>
+          <p className="mt-4">Grievance Officer: Ms. Shreya Devkar</p>
+          <p className="mt-2">Complaints: write to amberglobal.beauty@gmail.com</p>
+          <p className="mt-1 text-umber">
+            We acknowledge complaints within 48 hours and aim to resolve them within one month.
+          </p>
+        </div>
       </div>
     </div>
   );

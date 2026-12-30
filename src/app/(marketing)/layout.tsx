@@ -41,12 +41,18 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           <p className="text-[12px] uppercase tracking-[0.25em] text-umber/70">
             Amber Global Private Limited · Est. 2026 · India
           </p>
-          <div className="mt-2 flex items-center gap-6 text-[12px] uppercase tracking-[0.2em] text-terra">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-6 text-[12px] uppercase tracking-[0.2em] text-terra">
             <Link href="/about" className="hover:text-vetiver">
               About
             </Link>
             <Link href="/contact" className="hover:text-vetiver">
               Contact
+            </Link>
+            <Link href="/pricing" className="hover:text-vetiver">
+              Pricing
+            </Link>
+            <Link href="/refunds" className="hover:text-vetiver">
+              Refunds
             </Link>
             <Link href="/terms" className="hover:text-vetiver">
               Terms

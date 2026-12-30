@@ -90,6 +90,17 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="px-6 pb-20 text-center">
+        <div className="mx-auto max-w-2xl">
+          <div className="eyebrow mb-4">How you learn</div>
+          <p className="text-base font-medium leading-relaxed text-ink">
+            The Atelier offers eight online courses. You study module by module, check your understanding
+            with quizzes, sit a final examination and submit a portfolio. A certificate follows when all
+            three are complete.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-rainforest px-6 py-20 text-white">
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 text-center text-[12px] font-bold uppercase tracking-[0.35em] text-white/80">

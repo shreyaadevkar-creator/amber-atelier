@@ -1,7 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
-import { CheckoutForm } from "@/components/dashboard/CheckoutForm";
+import Link from "next/link";
+import { formatInr } from "@/lib/format";
 
 export default async function EnrollPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -23,7 +24,16 @@ export default async function EnrollPage({ params }: { params: Promise<{ slug: s
           <h1 className="font-display text-3xl font-semibold text-terra">{course.title}</h1>
         </div>
         <div className="border border-terra/20 bg-terra/10 p-8">
-          <CheckoutForm slug={course.slug} title={course.title} priceInPaise={course.priceInPaise} />
+          <div className="text-center">
+            <div className="font-display text-3xl text-terra">{formatInr(course.priceInPaise)}</div>
+            <p className="mt-4 text-base font-medium text-ink">
+              To enrol, write to us with the course name and your account email. We will send you
+              payment details and open your access once payment is received.
+            </p>
+            <Link href="/contact" className="mt-6 inline-block border border-terra/40 px-6 py-3 text-[13px] uppercase tracking-[0.2em] text-terra hover:border-vetiver">
+              Contact us to enrol
+            </Link>
+          </div>
         </div>
       </div>
     </div>

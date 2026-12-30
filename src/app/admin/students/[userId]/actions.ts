@@ -29,3 +29,14 @@ export async function issueCertificateNowAction(userId: string, courseId: string
   await maybeIssueCertificate(userId, courseId);
   revalidatePath(`/admin/students/${userId}`);
 }
+
+export async function grantAccessAction(userId: string, courseId: string) {
+  await requireAdmin();
+  const course = await prisma.course.findUniqueOrThrow({ where: { id: courseId } });
+  await prisma.enrollment.upsert({
+    where: { userId_courseId: { userId, courseId } },
+    update: {},
+    create: { userId, courseId, status: "PAID", amountPaidPaise: course.priceInPaise },
+  });
+  revalidatePath(`/admin/students/${userId}`);
+}

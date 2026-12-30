@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { formatInr } from "@/lib/format";
 import { PortfolioReviewForm } from "@/components/admin/PortfolioReviewForm";
 import { IssueCertificateButton } from "@/components/admin/IssueCertificateButton";
+import { grantAccessAction } from "./actions";
 
 export default async function AdminStudentDetailPage({
   params,
@@ -52,12 +53,33 @@ export default async function AdminStudentDetailPage({
     })
   );
 
+  const lockedCourses = await prisma.course.findMany({
+    where: { id: { notIn: enrollments.map((e) => e.courseId) } },
+    orderBy: { order: "asc" },
+  });
+
   return (
     <div className="px-6 py-16">
       <div className="mx-auto max-w-4xl">
         <div className="eyebrow mb-3">Admin · Student</div>
         <h1 className="mb-1 font-display text-4xl font-semibold text-terra">{student.name}</h1>
         <p className="mb-10 text-base text-umber">{student.email}</p>
+
+        {lockedCourses.length > 0 ? (
+          <div className="mb-10 border border-terra/20 p-6">
+            <h2 className="mb-1 font-display text-2xl text-terra">Give course access</h2>
+            <p className="mb-4 text-[15px] text-umber">Click only after you have received this student&rsquo;s payment.</p>
+            <div className="flex flex-wrap gap-3">
+              {lockedCourses.map((course) => (
+                <form key={course.id} action={grantAccessAction.bind(null, userId, course.id)}>
+                  <button type="submit" className="border border-terra/40 px-4 py-2 text-[14px] text-terra hover:border-vetiver">
+                    {course.title} · {formatInr(course.priceInPaise)}
+                  </button>
+                </form>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         <div className="flex flex-col gap-8">
           {rows.map(({ enrollment, course, completedCount, totalModules, latestAttempt, portfolio, certificate }) => (
