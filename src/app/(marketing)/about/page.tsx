@@ -1,26 +1,10 @@
 import { AmberSymbol } from "@/components/brand/AmberSymbol";
 
-const LAWS = [
-  {
-    n: "I",
-    title: "Amber shall never discount.",
-    body: "No sale. No promotional pricing. No early-bird offers. The price of Amber is the price of Amber.",
-  },
-  {
-    n: "II",
-    title: "Amber shall never compromise on materials, formulation, or craft.",
-    body: "If a product, course, or experience cannot be executed to the standard, it is postponed or abandoned — never diluted.",
-  },
-  {
-    n: "III",
-    title: "Amber shall always credit India explicitly.",
-    body: "Every formulation, every technique, every ingredient sourced from Indian heritage is named, honoured, and attributed.",
-  },
-  {
-    n: "IV",
-    title: "Amber shall always invest in craft before all else.",
-    body: "Before marketing spend. Before expansion. Before profit distribution. The quality of the curriculum is funded first.",
-  },
+const EXPECT = [
+  { n: "I", title: "Clear lessons", body: "Taught module by module." },
+  { n: "II", title: "Science and technique", body: "So you know why as well as how." },
+  { n: "III", title: "Indian heritage", body: "Credited by name." },
+  { n: "IV", title: "A certificate you earn", body: "Through an exam and a portfolio." },
 ];
 
 export default function AboutPage() {
@@ -82,10 +66,7 @@ export default function AboutPage() {
             </div>
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-center text-base font-medium leading-relaxed text-ink">
-            Amber is built to last one hundred years at minimum. Every decision is made with
-            that horizon in mind — not the quarter, not the year, not the decade alone. It exists
-            to place Indian artistry, botanical heritage, and craftsmanship at the apex of global
-            luxury.
+            Amber Atelier helps you build real skill in beauty, with Indian artistry at its heart.
           </p>
         </div>
       </section>
@@ -104,10 +85,10 @@ export default function AboutPage() {
       <section className="bg-rainforest px-6 py-20 text-white">
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 text-center text-[12px] font-bold uppercase tracking-[0.35em] text-white/80">
-            The Absolute Laws
+            What you can expect
           </div>
           <div className="flex flex-col gap-8">
-            {LAWS.map((law) => (
+            {EXPECT.map((law) => (
               <div key={law.n} className="flex gap-5">
                 <div className="font-display text-3xl font-semibold text-white/50">{law.n}</div>
                 <div>
